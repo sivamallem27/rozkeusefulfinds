@@ -4,7 +4,13 @@ Android app (Android 10 or newer) that swaps the LEFT and RIGHT audio channels, 
 wired the wrong way round sound correct. You turn it on and off with a **"Swap L/R" tile** in the
 quick settings panel.
 
-## Get the APK (no computer needed: GitHub builds it for you)
+## Download
+
+Every push builds the app automatically. Get the newest APK from
+**Releases → "Stereo Swap (latest build)" → StereoSwap.apk**:
+https://github.com/sivamallem27/StereoSwap/releases/latest
+
+## Build it yourself (no computer needed: GitHub builds it for you)
 
 1. Create a free account at github.com and make a new **public** repository (for example `StereoSwap`).
 2. Upload every file from this folder, **keeping the folders** (`app/...`, `.github/workflows/build.yml`).
