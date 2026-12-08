@@ -46,6 +46,8 @@ public class SwapService extends Service {
     static final String EXTRA_DATA = "data";
 
     static volatile boolean running = false;
+    /** Live diagnostics of the captured audio (updated about twice a second). */
+    static volatile double levelL = 0, levelR = 0, levelDiff = 0;
 
     private static final String TAG = "StereoSwap";
     private static final String CHANNEL = "swap";
@@ -154,11 +156,24 @@ public class SwapService extends Service {
         audioThread = new Thread(() -> {
             Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_AUDIO);
             short[] buf = new short[960 * 2]; // 20 ms of stereo audio
+            double sL = 0, sR = 0, sD = 0;
+            int frames = 0;
             while (!Thread.currentThread().isInterrupted()) {
                 int n = record.read(buf, 0, buf.length);
                 if (n <= 0) {
                     if (n < 0) break;
                     continue;
+                }
+                for (int i = 0; i + 1 < n; i += 2) {
+                    double l = buf[i], r = buf[i + 1];
+                    sL += l * l; sR += r * r; sD += (l - r) * (l - r);
+                }
+                frames += n / 2;
+                if (frames >= RATE / 2) {
+                    levelL = Math.sqrt(sL / frames);
+                    levelR = Math.sqrt(sR / frames);
+                    levelDiff = Math.sqrt(sD / frames);
+                    sL = sR = sD = 0; frames = 0;
                 }
                 // Samples are interleaved L,R,L,R...  -> swap each pair.
                 for (int i = 0; i + 1 < n; i += 2) {

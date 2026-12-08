@@ -80,6 +80,37 @@ public class MainActivity extends Activity {
         });
         root.addView(toggle);
 
+        // ---------------- test section
+        TextView testTitle = new TextView(this);
+        testTitle.setText("\nTEST");
+        testTitle.setTypeface(Typeface.DEFAULT_BOLD);
+        testTitle.setTextSize(16);
+        root.addView(testTitle);
+
+        TextView testInfo = new TextView(this);
+        testInfo.setTextSize(15);
+        testInfo.setText("These beeps play directly (never swapped). With normal earphones, \"LEFT beep\" "
+            + "is heard in the left ear. If you hear a beep in BOTH ears, the phone's Mono audio "
+            + "setting is on (Settings → Accessibility → Audio) - turn it off.");
+        root.addView(testInfo);
+
+        LinearLayout row = new LinearLayout(this);
+        Button left = new Button(this);
+        left.setText("LEFT beep");
+        left.setOnClickListener(v -> playBeep(true));
+        Button right = new Button(this);
+        right.setText("RIGHT beep");
+        right.setOnClickListener(v -> playBeep(false));
+        row.addView(left, new LinearLayout.LayoutParams(0, -2, 1));
+        row.addView(right, new LinearLayout.LayoutParams(0, -2, 1));
+        root.addView(row);
+
+        diag = new TextView(this);
+        diag.setTextSize(15);
+        diag.setPadding(0, pad / 2, 0, 0);
+        root.addView(diag);
+        diag.post(diagTick);
+
         TextView help = new TextView(this);
         help.setTextSize(15);
         help.setPadding(0, pad, 0, 0);
@@ -101,6 +132,65 @@ public class MainActivity extends Activity {
         ScrollView sv = new ScrollView(this);
         sv.addView(root);
         setContentView(sv);
+    }
+
+    private TextView diag;
+
+    private final Runnable diagTick = new Runnable() {
+        @Override public void run() {
+            if (diag == null) return;
+            StringBuilder sb = new StringBuilder();
+            if (monoSettingOn()) sb.append("⚠ Mono audio is ON in your phone settings. Turn it OFF, "
+                + "otherwise nothing can be heard in stereo.\n\n");
+            if (SwapService.running) {
+                double l = SwapService.levelL, r = SwapService.levelR, d = SwapService.levelDiff;
+                double loud = Math.max(l, r);
+                sb.append(String.format(java.util.Locale.US,
+                    "Captured sound   L: %.0f   R: %.0f   L-R difference: %.0f\n", l, r, d));
+                if (loud < 30) sb.append("→ No sound captured right now. Play some music.");
+                else if (d < loud * 0.03) sb.append("→ The sound Android gives the app is MONO "
+                    + "(left and right are identical), so there is nothing to swap. Try a stereo test video, "
+                    + "e.g. search YouTube for \"left right stereo test\".");
+                else sb.append("→ Sound is STEREO and is being swapped.");
+            } else {
+                sb.append("Turn the swap ON and play music to see if the captured sound is stereo.");
+            }
+            diag.setText(sb.toString());
+            diag.postDelayed(this, 500);
+        }
+    };
+
+    private boolean monoSettingOn() {
+        try {
+            return android.provider.Settings.System.getInt(getContentResolver(), "master_mono", 0) == 1;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** 1 second 660 Hz beep in only one channel. */
+    private void playBeep(boolean leftChannel) {
+        int rate = 48000, frames = rate;
+        short[] pcm = new short[frames * 2];
+        for (int i = 0; i < frames; i++) {
+            double env = Math.min(1.0, Math.min(i, frames - i) / 2400.0);
+            short s = (short) (Math.sin(2 * Math.PI * 660 * i / rate) * 12000 * env);
+            pcm[i * 2 + (leftChannel ? 0 : 1)] = s;
+        }
+        android.media.AudioTrack t = new android.media.AudioTrack.Builder()
+            .setAudioAttributes(new android.media.AudioAttributes.Builder()
+                .setUsage(android.media.AudioAttributes.USAGE_MEDIA)
+                .setContentType(android.media.AudioAttributes.CONTENT_TYPE_MUSIC).build())
+            .setAudioFormat(new android.media.AudioFormat.Builder()
+                .setEncoding(android.media.AudioFormat.ENCODING_PCM_16BIT)
+                .setSampleRate(rate)
+                .setChannelMask(android.media.AudioFormat.CHANNEL_OUT_STEREO).build())
+            .setBufferSizeInBytes(pcm.length * 2)
+            .setTransferMode(android.media.AudioTrack.MODE_STATIC)
+            .build();
+        t.write(pcm, 0, pcm.length);
+        t.play();
+        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(t::release, 1500);
     }
 
     private boolean hasDump() {
