@@ -1,46 +1,112 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Roz Ke Useful Finds — Shop</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roz Ke Useful Finds — Daily Gadgets Under ₹999</title>
+<meta name="description" content="Daily useful home, kitchen and gadget finds under ₹999.">
 <style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(160deg,#fff7ed,#ffe4e6);color:#1f2937;min-height:100vh;padding:28px 16px 40px}
-  .wrap{max-width:480px;margin:0 auto}
-  .logo{width:84px;height:84px;border-radius:50%;margin:0 auto 12px;background:linear-gradient(135deg,#f97316,#e11d48);display:flex;align-items:center;justify-content:center;font-size:40px}
-  h1{text-align:center;font-size:24px}
-  .sub{text-align:center;color:#6b7280;margin:6px 0 22px;font-size:15px}
-  a.card{display:flex;align-items:center;gap:14px;background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;text-decoration:none;color:inherit;box-shadow:0 2px 10px rgba(0,0,0,.06);border:1px solid #f3f4f6}
-  a.card:active{transform:scale(.99)}
-  .num{background:#f97316;color:#fff;font-weight:700;border-radius:50%;width:34px;height:34px;flex:0 0 34px;display:flex;align-items:center;justify-content:center}
-  .name{font-weight:600;font-size:16px;line-height:1.3}
-  .meta{color:#6b7280;font-size:13px;margin-top:2px}
-  .price{margin-left:auto;font-weight:800;color:#e11d48;font-size:17px;white-space:nowrap}
-  .foot{text-align:center;color:#9ca3af;font-size:12px;margin-top:22px;line-height:1.6}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <div class="logo">🛍️</div>
-  <h1>Roz Ke Useful Finds</h1>
-  <p class="sub">Daily useful finds under ₹999<br>Tap a product to buy on Flipkart</p>
-
-  <a class="card" href="https://fktr.in/cnevpQR"><span class="num">1</span><span><span class="name">Mini Electric Chopper 250ml</span><div class="meta">Rechargeable • 4.3★ (733 ratings)</div></span><span class="price">₹549</span></a>
-
-  <a class="card" href="https://fktr.in/ZCpL7Ao"><span class="num">2</span><span><span class="name">Rechargeable Lint Remover</span><div class="meta">Old sweater, new look • 4.4★ (879)</div></span><span class="price">₹826</span></a>
-
-  <a class="card" href="https://fktr.in/25l1O3q"><span class="num">3</span><span><span class="name">9-in-1 Electric Spin Scrubber</span><div class="meta">Bathroom cleaning • 4.2★ (70)</div></span><span class="price">₹957</span></a>
-
-  <a class="card" href="https://fktr.in/P1RwTe2"><span class="num">4</span><span><span class="name">Motion Sensor LED Light 20cm</span><div class="meta">Rechargeable, for kitchen • 4.3★ (47)</div></span><span class="price">₹426</span></a>
-
-  <a class="card" href="https://fktr.in/ocFKJ6E"><span class="num">5</span><span><span class="name">Clothes Storage Boxes (6 pcs)</span><div class="meta">Wardrobe organiser • 4.0★ (472)</div></span><span class="price">₹333</span></a>
-
-  <a class="card" href="https://fktr.in/pukAYsp"><span class="num">6</span><span><span class="name">Sink Organiser + Soap Dispenser</span><div class="meta">3-in-1 sponge holder</div></span><span class="price">₹495</span></a>
-
-  <a class="card" href="https://fktr.in/zH0lgd0"><span class="num">7</span><span><span class="name">PIR Sensor LED Light</span><div class="meta">USB rechargeable, for almirah</div></span><span class="price">₹233</span></a>
-
-  <p class="foot">#Ad | Affiliate links — I may earn a small commission, at no extra cost to you.<br>Prices checked 24 Dec 2026 and may change on Flipkart.</p>
-</div>
-</body>
-</html>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff7ed;color:#1f2937;overflow-x:hidden}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);padding:12px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 14px rgba(0,0,0,.08)}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#f97316,#e11d48);display:grid;place-items:center;font-size:22px;animation:float 3s ease-in-out infinite}
+header b{font-size:17px} header span{display:block;font-size:12px;color:#e11d48;font-weight:700}
+.hero{position:relative;text-align:center;padding:44px 18px 30px;background:linear-gradient(135deg,#f97316,#e11d48 60%,#7c3aed);color:#fff;overflow:hidden}
+.blob{position:absolute;border-radius:50%;background:rgba(255,255,255,.18);animation:drift 7s ease-in-out infinite alternate}
+.b1{width:190px;height:190px;left:-60px;top:-70px}.b2{width:130px;height:130px;right:-40px;bottom:-50px;animation-delay:1.2s}.b3{width:70px;height:70px;right:18%;top:16px;animation-delay:.6s}
+.hero h1{font-size:clamp(28px,7vw,44px);line-height:1.12;position:relative;animation:pop .8s ease both}
+.hero p{margin-top:10px;font-size:16px;opacity:.95;position:relative;animation:pop .8s .15s ease both}
+.pill{display:inline-block;margin-top:16px;background:#facc15;color:#713f12;font-weight:800;padding:9px 18px;border-radius:999px;position:relative;animation:float 2.6s ease-in-out infinite}
+.marquee{background:#111827;color:#facc15;font-weight:700;overflow:hidden;white-space:nowrap;padding:9px 0}
+.marquee div{display:inline-block;animation:scroll 18s linear infinite}
+.wrap{max-width:1060px;margin:0 auto;padding:22px 14px 44px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:14px}
+.chip{border:2px solid #fed7aa;background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;white-space:nowrap}
+.chip.on{background:#e11d48;color:#fff;border-color:#e11d48}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;perspective:1000px}
+.card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.10);transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s ease;will-change:transform}
+.card:hover{box-shadow:0 22px 44px rgba(225,29,72,.22)}
+.imgwrap{position:relative;background:#f8fafc;overflow:hidden}
+.imgwrap img{width:100%;height:230px;object-fit:contain;display:block;transition:transform .5s ease}
+.card:hover .imgwrap img{transform:scale(1.09) rotate(-1deg)}
+.badge{position:absolute;top:12px;left:12px;background:#16a34a;color:#fff;font-weight:800;font-size:13px;padding:5px 10px;border-radius:999px;animation:pulse 1.8s infinite}
+.num{position:absolute;bottom:12px;left:12px;background:rgba(17,24,39,.85);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
+.body{padding:15px 16px 18px;transform:translateZ(28px)}
+.cat{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#f97316}
+h3{font-size:17px;margin:5px 0 4px;line-height:1.3} .body p{color:#6b7280;font-size:14px}
+.rate{margin-top:9px;font-size:13px;font-weight:700;color:#15803d}
+.price{font-size:25px;font-weight:900;margin:6px 0 13px} .price s{font-size:15px;color:#9ca3af;font-weight:600}
+.buy{display:block;text-align:center;background:linear-gradient(90deg,#f97316,#e11d48);color:#fff;text-decoration:none;font-weight:800;padding:13px;border-radius:14px;transition:transform .15s}
+.buy:active{transform:scale(.97)}
+.reveal{opacity:0;transform:translateY(34px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease}
+footer{text-align:center;color:#6b7280;font-size:13px;padding:8px 18px 36px;line-height:1.6}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(36px,26px) scale(1.15)}}
+@keyframes pop{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:12px}.imgwrap img{height:150px}h3{font-size:14px}.price{font-size:20px}.buy{font-size:13px;padding:11px 6px}}
+</style></head><body>
+<header><div class="logo">🛍️</div><div><b>Roz Ke Useful Finds</b><span>Daily gadgets under ₹999</span></div></header>
+<section class="hero"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<h1>Useful finds,<br>every single day 🔥</h1><p>Home • Kitchen • Gadgets — problem-solving products, honest prices.</p>
+<div class="pill">⭐ All products under ₹999</div></section>
+<div class="marquee"><div>🔥 NEW FINDS DAILY &nbsp;•&nbsp; 🛒 TAP BUY = FLIPKART &nbsp;•&nbsp; 💸 UNDER ₹999 &nbsp;•&nbsp; 🏠 HOME • KITCHEN • GADGETS &nbsp;•&nbsp; 🔥 NEW FINDS DAILY &nbsp;•&nbsp; 🛒 TAP BUY = FLIPKART &nbsp;•&nbsp; 💸 UNDER ₹999 &nbsp;•&nbsp; 🏠 HOME • KITCHEN • GADGETS &nbsp;•&nbsp;</div></div>
+<main class="wrap">
+<div class="chips"><button class="chip on" data-f="All">All</button><button class="chip" data-f="Kitchen">🍳 Kitchen</button><button class="chip" data-f="Home">🏠 Home</button><button class="chip" data-f="Cleaning">🧽 Cleaning</button><button class="chip" data-f="Organiser">🗄️ Organiser</button></div>
+<div class="grid"><article class="card reveal" data-cat="Kitchen">
+      <div class="imgwrap"><img src="https://rukminim2.flixcart.com/image/612/612/xif0q/chopper/t/u/a/-original-imahjkxgpsuuz6gf.jpeg?q=20" alt="Sansui Mini Electric Chopper 250ml" loading="lazy"><span class="badge">71% OFF</span><span class="num">Product 1</span></div>
+      <div class="body"><div class="cat">Kitchen</div><h3>Sansui Mini Electric Chopper 250ml</h3><p>Onion-garlic cutting in seconds</p>
+      <div class="rate">4.3 ★ · 733 ratings</div>
+      <div class="price">₹549 <s>₹1899</s></div>
+      <a class="buy" href="https://fktr.in/cnevpQR" target="_blank" rel="nofollow sponsored noopener">Buy on Flipkart →</a></div></article>
+<article class="card reveal" data-cat="Home">
+      <div class="imgwrap"><img src="https://rukminim2.flixcart.com/image/612/612/xif0q/lint-roller/e/g/k/lr2007-lint-remover-rechargeable-for-woolen-sweaters-blankets-original-imahu2xpk6zzxk2r.jpeg?q=20" alt="AGARO Rechargeable Lint Remover" loading="lazy"><span class="badge">45% OFF</span><span class="num">Product 2</span></div>
+      <div class="body"><div class="cat">Home</div><h3>AGARO Rechargeable Lint Remover</h3><p>Old sweater, new look</p>
+      <div class="rate">4.4 ★ · 879 ratings</div>
+      <div class="price">₹826 <s>₹1499</s></div>
+      <a class="buy" href="https://fktr.in/ZCpL7Ao" target="_blank" rel="nofollow sponsored noopener">Buy on Flipkart →</a></div></article>
+<article class="card reveal" data-cat="Cleaning">
+      <div class="imgwrap"><img src="https://rukminim2.flixcart.com/image/612/612/xif0q/home-cleaning-set/l/o/t/spin-scrubber-with-adjustable-extension-handle-flexi-madhav-original-imahdgfurdmadmph.jpeg?q=20" alt="FLUDDER 9-in-1 Electric Spin Scrubber" loading="lazy"><span class="badge">52% OFF</span><span class="num">Product 3</span></div>
+      <div class="body"><div class="cat">Cleaning</div><h3>FLUDDER 9-in-1 Electric Spin Scrubber</h3><p>Bathroom cleaning, no hard scrubbing</p>
+      <div class="rate">4.2 ★ · 70 ratings</div>
+      <div class="price">₹957 <s>₹1999</s></div>
+      <a class="buy" href="https://fktr.in/25l1O3q" target="_blank" rel="nofollow sponsored noopener">Buy on Flipkart →</a></div></article>
+<article class="card reveal" data-cat="Home">
+      <div class="imgwrap"><img src="https://rukminim2.flixcart.com/image/612/612/xif0q/smart-lighting/m/3/2/4-fb-24-led-feblich-original-imahzgqnhz8cpvfy.jpeg?q=20" alt="FEBLICH Motion Sensor LED Light" loading="lazy"><span class="badge">53% OFF</span><span class="num">Product 4</span></div>
+      <div class="body"><div class="cat">Home</div><h3>FEBLICH Motion Sensor LED Light</h3><p>Hand wave, light on</p>
+      <div class="rate">4.3 ★ · 47 ratings</div>
+      <div class="price">₹426 <s>₹899</s></div>
+      <a class="buy" href="https://fktr.in/P1RwTe2" target="_blank" rel="nofollow sponsored noopener">Buy on Flipkart →</a></div></article>
+<article class="card reveal" data-cat="Organiser">
+      <div class="imgwrap"><img src="https://rukminim2.flixcart.com/image/612/612/xif0q/garment-cover/8/g/w/foldable-closet-organizers-6-6-pcs-clothes-storage-box-and-original-imahsqydkkf4v4bw.jpeg?q=20" alt="DALUCI 6 Pcs Clothes Storage Box" loading="lazy"><span class="badge">74% OFF</span><span class="num">Product 5</span></div>
+      <div class="body"><div class="cat">Organiser</div><h3>DALUCI 6 Pcs Clothes Storage Box</h3><p>Messy drawer to neat drawer</p>
+      <div class="rate">4.0 ★ · 472 ratings</div>
+      <div class="price">₹333 <s>₹1299</s></div>
+      <a class="buy" href="https://fktr.in/ocFKJ6E" target="_blank" rel="nofollow sponsored noopener">Buy on Flipkart →</a></div></article>
+<article class="card reveal" data-cat="Kitchen">
+      <div class="imgwrap"><img src="https://rukminim2.flixcart.com/image/612/612/xif0q/liquid-dispenser/g/p/w/12-8-sink-organiser-with-detergent-dispenser-3-in-1-sponge-with-original-imah6qrygeaupx9n.jpeg?q=20" alt="MOSHTU Sink Organiser 3-in-1" loading="lazy"><span class="badge">67% OFF</span><span class="num">Product 6</span></div>
+      <div class="body"><div class="cat">Kitchen</div><h3>MOSHTU Sink Organiser 3-in-1</h3><p>Press sponge, soap comes up</p>
+      <div class="rate">New find</div>
+      <div class="price">₹495 <s>₹1499</s></div>
+      <a class="buy" href="https://fktr.in/pukAYsp" target="_blank" rel="nofollow sponsored noopener">Buy on Flipkart →</a></div></article>
+<article class="card reveal" data-cat="Home">
+      <div class="imgwrap"><img src="https://rukminim2.flixcart.com/image/612/612/xif0q/smart-lighting/o/l/9/5-usb-rechargeable-led-elneor-original-imahzdxs7zg7aceu.jpeg?q=20" alt="ELNEOR PIR Sensor LED Light" loading="lazy"><span class="badge">67% OFF</span><span class="num">Product 7</span></div>
+      <div class="body"><div class="cat">Home</div><h3>ELNEOR PIR Sensor LED Light</h3><p>Open almirah, light auto on</p>
+      <div class="rate">New find</div>
+      <div class="price">₹233 <s>₹699</s></div>
+      <a class="buy" href="https://fktr.in/zH0lgd0" target="_blank" rel="nofollow sponsored noopener">Buy on Flipkart →</a></div></article>
+</div></main>
+<footer>#Ad | Affiliate links — we may earn a small commission, at no extra cost to you.<br>Prices checked 24 Dec 2026 and may change on Flipkart.<br>@rozkeusefulfinds</footer>
+<script>
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+ document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+ document.querySelectorAll('.card').forEach(card=>card.style.display=(c.dataset.f==='All'||card.dataset.cat===c.dataset.f)?'':'none');
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.card').forEach(card=>{
+ const tilt=(x,y)=>{const r=card.getBoundingClientRect();
+  card.style.transform=`rotateX(${((y-r.top)/r.height-.5)*-10}deg) rotateY(${((x-r.left)/r.width-.5)*12}deg) translateY(-5px)`;};
+ card.addEventListener('pointermove',e=>tilt(e.clientX,e.clientY));
+ card.addEventListener('pointerleave',()=>card.style.transform='');
+});
+</script></body></html>
